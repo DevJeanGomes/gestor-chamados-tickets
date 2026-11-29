@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ServiceDesk • Chamados</title>
+  <link rel="icon" type="image/png" href="assets/setting.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="painel-lateral">
+      <div class="marca">
+        <img src="assets/setting.png" alt="Ícone de chamados e configuração" class="marca-img">
+        <div>
+          <span class="tag">HELPDESK</span>
+          <h1>Chamados</h1>
+        </div>
+      </div>
+
+      <p id="modoConexao" class="status-api">Verificando conexão...</p>
+
+      <div class="contadores-mini">
+        <div class="pill">
+          <strong>0</strong>
+          <span id="cntAberto">Abertos</span>
+        </div>
+        <div class="pill">
+          <strong>0</strong>
+          <span id="cntAndamento">Em Andamento</span>
+        </div>
+        <div class="pill">
+          <strong>0</strong>
+          <span id="cntResolvido">Resolvidos</span>
+        </div>
+      </div>
+
+      <form id="formChamado" class="form-ticket">
+        <h2>Novo Ticket</h2>
+
+        <label for="titulo">Assunto</label>
+        <input type="text" id="titulo" placeholder="Ex: Sem acesso à VPN" maxlength="100" required>
+
+        <label for="prioridade">Prioridade</label>
+        <select id="prioridade">
+          <option value="baixa">Baixa</option>
+          <option value="media" selected>Média</option>
+          <option value="alta">Alta</option>
+        </select>
+
+        <label for="descricao">Detalhes</label>
+        <textarea id="descricao" rows="3" placeholder="O que está acontecendo?" maxlength="300" required></textarea>
+
+        <button type="submit" class="btn-primario">Registrar Chamado</button>
+      </form>
+    </aside>
+
+    <main class="fila-principal">
+      <header class="barra-filtros">
+        <div>
+          <h2>Fila de Atendimento</h2>
+          <p class="sub">Atualize o status diretamente em cada ticket</p>
+        </div>
+
+        <div class="filtros" role="tablist" aria-label="Filtro por status">
+          <button type="button" class="filtro ativo" data-status="">Todos</button>
+          <button type="button" class="filtro" data-status="ABERTO">Abertos</button>
+          <button type="button" class="filtro" data-status="EM_ANDAMENTO">Em Andamento</button>
+          <button type="button" class="filtro" data-status="RESOLVIDO">Resolvidos</button>
+        </div>
+      </header>
+
+      <ul id="listaChamados" class="lista-tickets"></ul>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

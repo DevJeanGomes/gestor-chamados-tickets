@@ -1,0 +1,324 @@
+:root {
+  --fundo: #f4f1ea;
+  --superficie: #ffffff;
+  --superficie-suave: #faf8f5;
+  --borda: #e2dcd0;
+  --texto: #18181b;
+  --texto-fraco: #64646e;
+  --destaque: #b45309;
+  --destaque-hover: #92400e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  min-height: 100vh;
+  padding: 1.5rem;
+  line-height: 1.45;
+}
+
+.shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.painel-lateral,
+.fila-principal {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  padding: 1.4rem;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.marca-img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--superficie-suave);
+  border: 1px solid var(--borda);
+}
+
+.tag {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--destaque);
+}
+
+h1 {
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+
+.status-api {
+  font-size: 0.8rem;
+  color: var(--texto-fraco);
+  background: var(--superficie-suave);
+  border: 1px solid var(--borda);
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.contadores-mini {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.pill {
+  background: var(--superficie-suave);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 0.6rem 0.4rem;
+  text-align: center;
+}
+
+.pill strong {
+  display: block;
+  font-size: 1.15rem;
+}
+
+.pill span {
+  font-size: 0.72rem;
+  color: var(--texto-fraco);
+}
+
+.form-ticket {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.form-ticket h2 {
+  font-size: 1rem;
+  margin-bottom: 0.15rem;
+}
+
+label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--texto-fraco);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border-radius: 9px;
+  border: 1px solid var(--borda);
+  background: var(--superficie-suave);
+  color: var(--texto);
+  font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid rgba(180, 83, 9, 0.25);
+  border-color: var(--destaque);
+  background: var(--superficie);
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 9px;
+  transition: 0.18s ease;
+}
+
+.btn-primario {
+  margin-top: 0.4rem;
+  padding: 0.7rem 1rem;
+  border: 0;
+  background: var(--destaque);
+  color: #fff;
+  font-weight: 700;
+}
+
+.btn-primario:hover {
+  background: var(--destaque-hover);
+}
+
+.barra-filtros {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--borda);
+}
+
+.barra-filtros h2 {
+  font-size: 1.2rem;
+}
+
+.sub {
+  font-size: 0.85rem;
+  color: var(--texto-fraco);
+}
+
+.filtros {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.filtro {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--borda);
+  background: var(--superficie-suave);
+  color: var(--texto-fraco);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.filtro.ativo {
+  background: var(--texto);
+  color: #fff;
+  border-color: var(--texto);
+}
+
+.lista-tickets {
+  list-style: none;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.ticket {
+  border: 1px solid var(--borda);
+  background: var(--superficie-suave);
+  border-radius: 12px;
+  padding: 1rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.ticket-cabeca {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.badges {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+}
+
+.prio-baixa {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.prio-media {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.prio-alta {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.st-ABERTO {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.st-EM_ANDAMENTO {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.st-RESOLVIDO {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.ticket p {
+  color: var(--texto-fraco);
+  font-size: 0.92rem;
+}
+
+.ticket-base {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--borda);
+}
+
+.data {
+  font-size: 0.78rem;
+  color: var(--texto-fraco);
+}
+
+.controles-ticket {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.controles-ticket select {
+  width: auto;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.82rem;
+}
+
+.btn-excluir {
+  padding: 0.38rem 0.7rem;
+  border: 1px solid #fecaca;
+  background: #fff5f5;
+  color: #b91c1c;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.btn-excluir:hover {
+  background: #fee2e2;
+}
+
+@media (max-width: 860px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+}
